@@ -26,6 +26,19 @@ Dailume allows users to create and manage daily habits, mark activities as compl
 - Mongoose
 - Git and GitHub
 
+## Frontend Navigation
+
+Dailume uses React Router to provide three main application views:
+
+| Route | Page | Description |
+|---|---|---|
+| `/` | Your Day | Main dashboard and daily habits |
+| `/habits` | Build a Habit | Form for creating a new habit |
+| `/growth` | Your Growth | Weekly progress and habit analytics |
+
+The application uses a shared layout component to
+maintain consistent navigation across all three views.
+
 ## Project Structure
 
 _To be completed as the application is developed._

@@ -1168,3 +1168,29 @@
     margin: 5px 0;
   }
 }
+
+
+/* Individual habit streak details */
+
+.habit-streak-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.habit-streak-details span {
+  background: #edf2e5;
+  color: #55774c;
+  padding: 8px 11px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+@media (max-width: 650px) {
+  .habit-streak-details {
+    width: 100%;
+    padding-left: 56px;
+  }
+}

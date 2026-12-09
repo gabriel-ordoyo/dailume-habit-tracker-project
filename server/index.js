@@ -15,7 +15,7 @@ app.use(cors({
 
 app.use(express.json())
 
-// GET all habits
+// GET  all habits
 app.get('/api/habits', async (req, res) => {
   try {
     // Retrieve all habits from MongoDB
@@ -30,6 +30,42 @@ app.get('/api/habits', async (req, res) => {
     // Handle database errors
     res.status(500).json({
       message: 'Failed to retrieve habits',
+      error: error.message
+    })
+  }
+})
+
+
+// POST - Create a new habit
+app.post('/api/habits', async (req, res) => {
+  try {
+    // Get the habit name from the request
+    const { name } = req.body
+
+    // Validate the habit name
+    if (typeof name !== 'string' || !name.trim()) {
+      return res.status(400).json({
+        message: 'Please provide a valid habit name'
+      })
+    }
+
+    
+    const newHabit = new Habit({
+      name: name.trim()
+    })
+
+    // Save the habit in MongoDB
+    const savedHabit = await newHabit.save()
+
+   
+    res.status(201).json({
+      message: 'Habit created successfully',
+      data: savedHabit
+    })
+
+  } catch (error) {
+    res.status(500).json({
+      message: 'Failed to create habit',
       error: error.message
     })
   }

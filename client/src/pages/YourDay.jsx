@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { getHabits } from '../api/habits'
 import StatCard from '../components/StatCard'
-
+import HabitCard from '../components/HabitCard'
 
 function YourDay() {
   const [habits, setHabits] = useState([])
@@ -150,17 +150,13 @@ function YourDay() {
   </div>
 ) : (
   <div className="habit-list">
-    {habits.map((habit) => (
-      <article className="habit-item" key={habit._id}>
-        <div>
-          <h3>{habit.name}</h3>
-          <p>
-            {habit.completedDates.length} total check-ins
-          </p>
-        </div>
-      </article>
-    ))}
-  </div>
+  {habits.map((habit) => (
+    <HabitCard
+      key={habit._id}
+      habit={habit}
+    />
+  ))}
+</div>
 )}
 
 

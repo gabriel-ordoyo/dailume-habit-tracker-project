@@ -116,6 +116,34 @@ app.put('/api/habits/:id', async (req, res) => {
 })
 
 
+// DELETE - Remove an existing habit
+app.delete('/api/habits/:id', async (req, res) => {
+  try {
+    // Find the habit and delete it from MongoDB
+    const deletedHabit = await Habit.findByIdAndDelete(req.params.id)
+
+    // Check whether the habit exists
+    if (!deletedHabit) {
+      return res.status(404).json({
+        message: 'Habit not found'
+      })
+    }
+
+   
+    res.status(200).json({
+      message: 'Habit deleted successfully',
+      data: deletedHabit
+    })
+
+  } catch (error) {
+    res.status(500).json({
+      message: 'Failed to delete habit',
+      error: error.message
+    })
+  }
+})
+
+
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

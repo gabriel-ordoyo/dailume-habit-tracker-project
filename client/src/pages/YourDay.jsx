@@ -1,3 +1,4 @@
+import StatCard from '../components/StatCard'
 import { Link } from 'react-router-dom'
 
 function YourDay() {
@@ -58,28 +59,28 @@ function YourDay() {
       {/* Summary cards */}
       <section className="stats-grid">
 
-        <article className="stat-card">
-          <span className="stat-icon">✳</span>
-          <p>HABITS CREATED</p>
-          <strong>0</strong>
-          <small>Your journey starts here</small>
-        </article>
+    <StatCard
+    icon="✳"
+    label="HABITS CREATED"
+    value="0"
+    description="Your journey starts here"
+    />
 
-        <article className="stat-card">
-          <span className="stat-icon">◉</span>
-          <p>TODAY'S PROGRESS</p>
-          <strong>0%</strong>
-          <small>Every small win counts</small>
-        </article>
+    <StatCard
+    icon="◉"
+    label="TODAY'S PROGRESS"
+    value="0%"
+    description="Every small win counts"
+    />
 
-        <article className="stat-card">
-          <span className="stat-icon">↗</span>
-          <p>CURRENT MOMENTUM</p>
-          <strong>Start today</strong>
-          <small>Consistency takes practice</small>
-        </article>
+    <StatCard
+    icon="↗"
+    label="CURRENT MOMENTUM"
+    value="Start today"
+    description="Consistency takes practice"
+    />
 
-      </section>
+    </section>
 
       {/* Daily habits */}
       <section className="content-section">

@@ -209,6 +209,101 @@ app.get('/api/health', (req, res) => {
   })
 })
 
+
+// GET - Calculate weekly habit analytics
+app.get('/api/habits/analytics/weekly', async (req, res) => {
+  try {
+    
+    const selectedDate = req.query.date
+
+    // Validate the date format
+    if (!selectedDate || !/^\d{4}-\d{2}-\d{2}$/.test(selectedDate)) {
+      return res.status(400).json({
+        message: 'Please provide a date in YYYY-MM-DD format'
+      })
+    }
+
+    
+    const endDate = new Date(`${selectedDate}T00:00:00.000Z`)
+
+    if (
+      Number.isNaN(endDate.getTime()) ||
+      endDate.toISOString().slice(0, 10) !== selectedDate
+    ) {
+      return res.status(400).json({
+        message: 'Invalid calendar date'
+      })
+    }
+
+    // Generate the last seven dates
+    const dates = []
+
+    for (let i = 6; i >= 0; i--) {
+      const currentDate = new Date(endDate)
+      currentDate.setUTCDate(endDate.getUTCDate() - i)
+
+      dates.push(currentDate.toISOString().slice(0, 10))
+    }
+
+   
+    const habits = await Habit.find()
+    const totalHabits = habits.length
+
+    // Calculate daily completion
+    const daily = dates.map((date) => {
+      const completed = habits.filter((habit) =>
+        habit.completedDates.includes(date)
+      ).length
+
+      const dailyRate = totalHabits === 0
+        ? 0
+        : Math.round((completed / totalHabits) * 100)
+
+      return {
+        date,
+        completed,
+        totalHabits,
+        completionRate: dailyRate
+      }
+    })
+
+    // Calculate total weekly check-ins
+    const totalCompletionsThisWeek = daily.reduce(
+      (total, day) => total + day.completed,
+      0
+    )
+
+    // Calculate possible weekly check-ins
+    const possibleCompletionsThisWeek = totalHabits * 7
+
+    // Calculate weekly completion percentage
+    const completionRate = possibleCompletionsThisWeek === 0
+      ? 0
+      : Math.round(
+          (totalCompletionsThisWeek / possibleCompletionsThisWeek) * 100
+        )
+
+    // Return the weekly analytics
+    res.status(200).json({
+      data: {
+        asOfDate: selectedDate,
+        totalHabits,
+        totalCompletionsThisWeek,
+        possibleCompletionsThisWeek,
+        completionRate,
+        daily
+      }
+    })
+
+  } catch (error) {
+    res.status(500).json({
+      message: 'Failed to calculate weekly analytics',
+      error: error.message
+    })
+  }
+})
+
+
 connectDB().then(() => {
   app.listen(PORT, () => {
     console.log(`Dailume server running on port ${PORT}`)

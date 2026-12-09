@@ -72,6 +72,51 @@ app.post('/api/habits', async (req, res) => {
 })
 
 
+// PUT - Update an existing habit
+app.put('/api/habits/:id', async (req, res) => {
+  try {
+    
+    const { name } = req.body
+
+    // Validate the habit name
+    if (typeof name !== 'string' || !name.trim()) {
+      return res.status(400).json({
+        message: 'Please provide a valid habit name'
+      })
+    }
+
+    
+    const habit = await Habit.findById(req.params.id)
+
+    // Check whether the habit exists
+    if (!habit) {
+      return res.status(404).json({
+        message: 'Habit not found'
+      })
+    }
+
+    // Update the habit name
+    habit.name = name.trim()
+
+    // Save the updated habit
+    const updatedHabit = await habit.save()
+
+    // Return the updated habit
+    res.status(200).json({
+      message: 'Habit updated successfully',
+      data: updatedHabit
+    })
+
+  } catch (error) {
+    res.status(500).json({
+      message: 'Failed to update habit',
+      error: error.message
+    })
+  }
+})
+
+
+
 // Health check endpoint
 app.get('/api/health', (req, res) => {
   res.status(200).json({

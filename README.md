@@ -39,13 +39,41 @@ Dailume uses React Router to provide three main application views:
 The application uses a shared layout component to
 maintain consistent navigation across all three views.
 
-## Project Structure
+## Development Progress
 
-_To be completed as the application is developed._
+The initial React frontend has been developed with:
+
+- Dailume branding and dashboard layout.
+- Three application pages.
+- React Router navigation.
+- Reusable statistics components.
+- Weekly progress chart structure.
+- Habit creation form with temporary preview.
+
+Backend integration and MongoDB data persistence
+will be implemented in subsequent development stages.
 
 ## Installation and Setup
 
-_To be completed after the frontend and backend setup._
+1. Open the project folder in Visual Studio Code.
+2. Open the terminal.
+3. Navigate to the client folder:
+
+   cd client
+
+4. Install the dependencies:
+
+   npm install
+
+5. Start the development server:
+
+   npm run dev
+
+6. Open the local development URL provided by Vite.
+
+The frontend normally runs at:
+
+http://localhost:5173
 
 ## API Endpoints
 

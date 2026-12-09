@@ -65,3 +65,25 @@ export async function deleteHabit(id) {
 
   return result.data
 }
+
+
+// PATCH - Toggle daily habit completion
+export async function toggleHabit(id, date) {
+  const response = await fetch(`${API_URL}/${id}/toggle`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ date })
+  })
+
+  const result = await response.json()
+
+  if (!response.ok) {
+    throw new Error(
+      result.message || 'Failed to update habit completion'
+    )
+  }
+
+  return result.data
+}

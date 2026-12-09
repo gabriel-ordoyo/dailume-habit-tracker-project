@@ -4,6 +4,7 @@ require('dotenv').config()
 
 const connectDB = require('./config/db')
 const Habit = require('./models/Habit')
+const calculateStreaks = require('./utils/streaks')
 const app = express()
 const PORT = process.env.PORT || 5000
 
@@ -247,6 +248,38 @@ app.get('/api/habits/analytics/weekly', async (req, res) => {
 
    
     const habits = await Habit.find()
+
+    // Calculate streak information for every habit
+    const habitStreaks = habits.map((habit) => {
+
+    const streaks = calculateStreaks(
+    habit.completedDates,
+    selectedDate
+  )
+
+   return {
+    id: habit._id,
+    name: habit.name,
+    totalCheckIns: habit.completedDates.length,
+    currentStreak: streaks.currentStreak,
+    bestStreak: streaks.bestStreak
+  }
+})
+
+    // Find the highest current streak among habits
+    const longestCurrentStreak = habitStreaks.length === 0
+  ? 0
+  : Math.max(
+      ...habitStreaks.map((habit) => habit.currentStreak)
+    )
+
+    // Find the highest historical streak among habits
+    const longestBestStreak = habitStreaks.length === 0
+  ? 0
+  : Math.max(
+      ...habitStreaks.map((habit) => habit.bestStreak)
+    )
+
     const totalHabits = habits.length
 
     // Calculate daily completion
@@ -285,15 +318,24 @@ app.get('/api/habits/analytics/weekly', async (req, res) => {
 
     // Return the weekly analytics
     res.status(200).json({
-      data: {
-        asOfDate: selectedDate,
-        totalHabits,
-        totalCompletionsThisWeek,
-        possibleCompletionsThisWeek,
-        completionRate,
-        daily
-      }
-    })
+    data: {
+    asOfDate: selectedDate,
+    totalHabits,
+    totalCompletionsThisWeek,
+    possibleCompletionsThisWeek,
+    completionRate,
+
+    // Overall streak statistics
+    longestCurrentStreak,
+    longestBestStreak,
+
+    // Individual habit streaks
+    habits: habitStreaks,
+
+    // Daily completion information
+    daily
+  }
+})
 
   } catch (error) {
     res.status(500).json({

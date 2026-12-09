@@ -1130,3 +1130,41 @@
   background: #fce7e3;
   border-color: #eab9b0;
 }
+
+
+/* Daily habit completion */
+
+.habit-completion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #829081;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.habit-completion input {
+  width: 17px;
+  height: 17px;
+  accent-color: #55774c;
+  cursor: pointer;
+}
+
+.habit-completion input:disabled {
+  cursor: not-allowed;
+}
+
+.habit-completion:has(input:checked) {
+  color: #55774c;
+  font-weight: 600;
+}
+
+@media (max-width: 650px) {
+  .habit-item {
+    flex-wrap: wrap;
+  }
+
+  .habit-completion {
+    margin: 5px 0;
+  }
+}

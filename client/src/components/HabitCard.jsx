@@ -1,5 +1,15 @@
 import { useState } from 'react'
-import { updateHabit, deleteHabit } from '../api/habits'
+import { updateHabit, deleteHabit, toggleHabit } from '../api/habits'
+
+function getTodayDate() {
+  const today = new Date()
+
+  const year = today.getFullYear()
+  const month = String(today.getMonth() + 1).padStart(2, '0')
+  const day = String(today.getDate()).padStart(2, '0')
+
+  return `${year}-${month}-${day}`
+}
 
 function HabitCard({ habit, onUpdate, onDelete }) {
   const [isEditing, setIsEditing] = useState(false)
@@ -7,6 +17,11 @@ function HabitCard({ habit, onUpdate, onDelete }) {
   const [isSaving, setIsSaving] = useState(false)
   const [isDeleting, setIsDeleting] = useState(false)
   const [error, setError] = useState('')
+  const [isToggling, setIsToggling] = useState(false)
+
+
+  const todayDate = getTodayDate()
+  const isCompletedToday = habit.completedDates.includes(todayDate)
 
   // Save the updated habit name
   async function handleSave(event) {
@@ -70,6 +85,27 @@ function HabitCard({ habit, onUpdate, onDelete }) {
     }
   }
 
+
+async function handleToggle() {
+  try {
+    setIsToggling(true)
+    setError('')
+
+    const updatedHabit = await toggleHabit(
+      habit._id,
+      todayDate
+    )
+
+    onUpdate(updatedHabit)
+
+  } catch (error) {
+    setError(error.message)
+  } finally {
+    setIsToggling(false)
+  }
+}
+
+
   return (
     <article className="habit-item">
 
@@ -117,20 +153,32 @@ function HabitCard({ habit, onUpdate, onDelete }) {
 
       ) : (
 
-        <>
-          <div className="habit-information">
+       <>
+  {/* Habit information */}
+  <div className="habit-information">
+    <div className="habit-icon">✦</div>
 
-            <div className="habit-icon">✦</div>
+    <div>
+      <h3>{habit.name}</h3>
+      <p>{habit.completedDates.length} total check-ins</p>
+    </div>
+  </div>
 
-            <div>
-              <h3>{habit.name}</h3>
+  {/* Daily completion checkbox */}
+  <label className="habit-completion">
+    <input
+      type="checkbox"
+      checked={isCompletedToday}
+      onChange={handleToggle}
+      disabled={isToggling}
+    />
 
-              <p>
-                {habit.completedDates.length} total check-ins
-              </p>
-            </div>
-
-          </div>
+    <span>
+      {isCompletedToday
+        ? 'Completed today'
+        : 'Mark as complete'}
+    </span>
+  </label>
 
           <div className="habit-actions">
 

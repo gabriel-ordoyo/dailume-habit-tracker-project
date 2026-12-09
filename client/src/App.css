@@ -1116,3 +1116,17 @@
 .habit-edit-form .habit-actions {
   justify-content: flex-end;
 }
+
+
+/* Delete habit button */
+
+.delete-button {
+  background: #fff5f3;
+  border-color: #f0d1cb;
+  color: #b45349;
+}
+
+.delete-button:hover {
+  background: #fce7e3;
+  border-color: #eab9b0;
+}

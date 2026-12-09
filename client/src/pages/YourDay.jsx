@@ -36,6 +36,15 @@ function handleHabitUpdated(updatedHabit) {
   )
 }
 
+// Remove the deleted habit from the dashboard
+function handleHabitDeleted(deletedHabitId) {
+  setHabits((currentHabits) =>
+    currentHabits.filter(
+      (habit) => habit._id !== deletedHabitId
+    )
+  )
+}
+
   return (
     <div className="page-content">
 
@@ -165,6 +174,7 @@ function handleHabitUpdated(updatedHabit) {
       key={habit._id}
       habit={habit}
       onUpdate={handleHabitUpdated}
+      onDelete={handleHabitDeleted}
     />
   ))}
 </div>

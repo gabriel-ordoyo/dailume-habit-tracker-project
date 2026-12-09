@@ -941,3 +941,38 @@
     font-size: 8px;
   }
 }
+
+
+/* Habit list */
+
+.habit-list {
+  display: grid;
+  gap: 13px;
+}
+
+.habit-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffefa;
+  border: 1px solid #e9e7dc;
+  border-radius: 12px;
+  padding: 20px 23px;
+}
+
+.habit-item h3 {
+  color: #193b32;
+  font-size: 15px;
+  margin: 0;
+}
+
+.habit-item p {
+  color: #829081;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.error-message {
+  color: #b45309;
+  font-size: 13px;
+}

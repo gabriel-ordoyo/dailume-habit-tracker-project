@@ -1,7 +1,31 @@
-import StatCard from '../components/StatCard'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { getHabits } from '../api/habits'
+import StatCard from '../components/StatCard'
+
 
 function YourDay() {
+  const [habits, setHabits] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+  async function loadHabits() {
+    try {
+      const data = await getHabits()
+
+      setHabits(data)
+    } catch (error) {
+      setError(error.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  loadHabits()
+}, [])
+
+
   return (
     <div className="page-content">
 
@@ -96,24 +120,49 @@ function YourDay() {
           </span>
         </div>
 
-        <div className="empty-state">
-          <div className="empty-icon">✦</div>
+        
+{loading ? (
+  <div className="empty-state">
+    <p>Loading your habits...</p>
+  </div>
+) : error ? (
+  <div className="empty-state">
+    <p className="error-message">{error}</p>
+  </div>
+) : habits.length === 0 ? (
+  <div className="empty-state">
+    <div className="empty-icon">✦</div>
 
-          <h3>Your habit journey starts here.</h3>
+    <h3>Your habit journey starts here.</h3>
 
+    <p>
+      Think of one small thing you'd like to improve.
+      We'll help you turn it into a daily habit.
+    </p>
+
+    <Link to="/habits" className="primary-button">
+      Create your first habit →
+    </Link>
+
+    <div className="empty-note">
+      YOUR NEXT CHAPTER STARTS WITH ONE STEP
+    </div>
+  </div>
+) : (
+  <div className="habit-list">
+    {habits.map((habit) => (
+      <article className="habit-item" key={habit._id}>
+        <div>
+          <h3>{habit.name}</h3>
           <p>
-            Think of one small thing you'd like to improve.
-            We'll help you turn it into a daily habit.
+            {habit.completedDates.length} total check-ins
           </p>
-
-          <Link to="/habits" className="primary-button">
-            Create your first habit →
-          </Link>
-
-          <div className="empty-note">
-            YOUR NEXT CHAPTER STARTS WITH ONE STEP
-          </div>
         </div>
+      </article>
+    ))}
+  </div>
+)}
+
 
       </section>
 

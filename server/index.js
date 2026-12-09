@@ -2,21 +2,19 @@ const express = require('express')
 const cors = require('cors')
 require('dotenv').config()
 
-
+const connectDB = require('./config/db')
 const app = express()
-
-
 const PORT = process.env.PORT || 5000
 
-// Allow the React frontend to communicate with Express
+
 app.use(cors({
-  origin: 'http://localhost:5173'
+  origin: process.env.CLIENT_URL || 'http://localhost:5173'
 }))
 
 
 app.use(express.json())
 
-// Test endpoint
+// Health check endpoint
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     status: 'ok',
@@ -24,7 +22,8 @@ app.get('/api/health', (req, res) => {
   })
 })
 
-
-app.listen(PORT, () => {
-  console.log(`Dailume server running on port ${PORT}`)
+connectDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Dailume server running on port ${PORT}`)
+  })
 })

@@ -4,6 +4,16 @@ import { getHabits } from '../api/habits'
 import StatCard from '../components/StatCard'
 import HabitCard from '../components/HabitCard'
 
+function getTodayDate() {
+  const today = new Date()
+
+  const year = today.getFullYear()
+  const month = String(today.getMonth() + 1).padStart(2, '0')
+  const day = String(today.getDate()).padStart(2, '0')
+
+  return `${year}-${month}-${day}`
+}
+
 function YourDay() {
   const [habits, setHabits] = useState([])
   const [loading, setLoading] = useState(true)
@@ -24,6 +34,19 @@ function YourDay() {
 
   loadHabits()
 }, [])
+
+
+const todayDate = getTodayDate()
+
+
+const completedToday = habits.filter((habit) =>
+  (habit.completedDates || []).includes(todayDate)
+).length
+
+// Calculate today's completion percentage
+const todayProgress = habits.length === 0
+  ? 0
+  : Math.round((completedToday / habits.length) * 100)
 
 // Update the habit displayed in the dashboard
 function handleHabitUpdated(updatedHabit) {
@@ -100,30 +123,32 @@ function handleHabitDeleted(deletedHabitId) {
       </section>
 
       {/* Summary cards */}
-      <section className="stats-grid">
+      
+<section className="stats-grid">
 
-    <StatCard
+  <StatCard
     icon="✳"
     label="HABITS CREATED"
-    value="0"
-    description="Your journey starts here"
-    />
+    value={habits.length}
+    description="Habits in your routine"
+  />
 
-    <StatCard
+  <StatCard
     icon="◉"
     label="TODAY'S PROGRESS"
-    value="0%"
-    description="Every small win counts"
-    />
+    value={`${todayProgress}%`}
+    description={`${completedToday} of ${habits.length} habits completed`}
+  />
 
-    <StatCard
+  <StatCard
     icon="↗"
     label="CURRENT MOMENTUM"
-    value="Start today"
-    description="Consistency takes practice"
-    />
+    value={completedToday}
+    description="Habits completed today"
+  />
 
-    </section>
+</section>
+
 
       {/* Daily habits */}
       <section className="content-section">

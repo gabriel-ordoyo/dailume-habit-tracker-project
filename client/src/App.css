@@ -1039,3 +1039,80 @@
     padding: 15px;
   }
 }
+
+
+/* Habit editing */
+
+.habit-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.habit-action-button {
+  border: 1px solid #dce4d4;
+  background: #f5f7ef;
+  color: #49674b;
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.habit-action-button:hover {
+  background: #e9efdf;
+}
+
+.habit-action-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.save-button {
+  background: #193b32;
+  color: #f5f2e8;
+  border-color: #193b32;
+}
+
+.save-button:hover {
+  background: #315749;
+}
+
+.cancel-button {
+  background: #fffefa;
+  color: #728077;
+}
+
+.habit-edit-form {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+}
+
+.habit-edit-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.habit-edit-fields label {
+  font-size: 11px;
+  color: #71836e;
+}
+
+.habit-edit-fields input {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #dce1d5;
+  border-radius: 7px;
+  outline: none;
+  color: #193b32;
+}
+
+.habit-edit-fields input:focus {
+  border-color: #789b62;
+}
+
+.habit-edit-form .habit-actions {
+  justify-content: flex-end;
+}

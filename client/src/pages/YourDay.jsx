@@ -25,6 +25,16 @@ function YourDay() {
   loadHabits()
 }, [])
 
+// Update the habit displayed in the dashboard
+function handleHabitUpdated(updatedHabit) {
+  setHabits((currentHabits) =>
+    currentHabits.map((habit) =>
+      habit._id === updatedHabit._id
+        ? updatedHabit
+        : habit
+    )
+  )
+}
 
   return (
     <div className="page-content">
@@ -154,6 +164,7 @@ function YourDay() {
     <HabitCard
       key={habit._id}
       habit={habit}
+      onUpdate={handleHabitUpdated}
     />
   ))}
 </div>

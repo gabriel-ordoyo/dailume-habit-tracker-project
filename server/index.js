@@ -116,6 +116,62 @@ app.put('/api/habits/:id', async (req, res) => {
 })
 
 
+// PATCH - Toggle daily habit completion
+app.patch('/api/habits/:id/toggle', async (req, res) => {
+  try {
+    // Get the completion date from the request
+    const { date } = req.body
+
+    // Validate the date format
+    if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return res.status(400).json({
+        message: 'Please provide a valid date in YYYY-MM-DD format'
+      })
+    }
+
+    // Find the habit using its MongoDB ID
+    const habit = await Habit.findById(req.params.id)
+
+    // Check whether the habit exists
+    if (!habit) {
+      return res.status(404).json({
+        message: 'Habit not found'
+      })
+    }
+
+    // Check whether the date is already completed
+    if (habit.completedDates.includes(date)) {
+
+      // Remove the date if already completed
+      habit.completedDates = habit.completedDates.filter(
+        (completedDate) => completedDate !== date
+      )
+
+    } else {
+
+      // Add the date if not completed
+      habit.completedDates.push(date)
+
+    }
+
+    // Save the updated habit
+    const updatedHabit = await habit.save()
+
+    // Return the updated document
+    res.status(200).json({
+      message: 'Habit completion updated successfully',
+      data: updatedHabit
+    })
+
+  } catch (error) {
+    res.status(500).json({
+      message: 'Failed to update habit completion',
+      error: error.message
+    })
+  }
+})
+
+
 // DELETE - Remove an existing habit
 app.delete('/api/habits/:id', async (req, res) => {
   try {

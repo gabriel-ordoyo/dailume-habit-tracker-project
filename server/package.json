@@ -1,0 +1,16 @@
+{
+  "name": "dailume-server",
+  "version": "1.0.0",
+  "description": "Express backend for the Dailume habit tracker",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "dailume",
+    "habit-tracker",
+    "express"
+  ],
+  "author": "Gabriel Ordoyo",
+  "license": "ISC"
+}

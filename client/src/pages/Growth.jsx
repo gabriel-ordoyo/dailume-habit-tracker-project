@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import ProgressBar from '../components/ProgressBar'
 
 function Growth() {
   const weeklyProgress = [
@@ -72,28 +73,13 @@ function Growth() {
 
         <div className="weekly-chart">
 
-          {weeklyProgress.map((item) => (
-            <div className="chart-column" key={item.day}>
-
-              <div className="chart-bar-area">
-
-                <div
-                  className="chart-bar"
-                  style={{
-                    height: `${item.percentage}%`,
-                  }}
-                  title={`${item.percentage}% completed`}
-                ></div>
-
-              </div>
-
-              <span className="chart-day">
-                {item.day.substring(0, 3)}
-              </span>
-
-            </div>
-          ))}
-
+         {weeklyProgress.map((item) => (
+         <ProgressBar
+         key={item.day}
+          day={item.day}
+          percentage={item.percentage}
+          />
+         ))}
         </div>
 
         <p className="chart-description">

@@ -1,8 +1,5 @@
 ## Purpose: ignore files not needed for publishing project on GitHub
 
-
-
-
 # Dependencies
 node_modules/
 

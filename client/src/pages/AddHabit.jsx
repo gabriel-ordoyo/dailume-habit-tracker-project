@@ -1,9 +1,15 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { createHabit } from '../api/habits'
 
 function AddHabit() {
+
   const [habitName, setHabitName] = useState('')
-  const [previewName, setPreviewName] = useState('')
+  const [isSaving, setIsSaving] = useState(false)
+  const [error, setError] = useState('')
+
+
+  const navigate = useNavigate()
 
   // Suggested habits
   const suggestions = [
@@ -14,22 +20,37 @@ function AddHabit() {
   ]
 
   
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
 
     const trimmedName = habitName.trim()
 
     if (!trimmedName) {
+      setError('Please enter a habit name.')
       return
     }
 
-    setPreviewName(trimmedName)
+    try {
+      setIsSaving(true)
+      setError('')
+
+      // Send the habit to the backend
+      await createHabit(trimmedName)
+
+      // Return to the dashboard after saving
+      navigate('/')
+
+    } catch (error) {
+      setError(error.message)
+    } finally {
+      setIsSaving(false)
+    }
   }
 
-  
+  // Select a suggested habit
   function chooseSuggestion(suggestion) {
     setHabitName(suggestion)
-    setPreviewName('')
+    setError('')
   }
 
   return (
@@ -79,7 +100,7 @@ function AddHabit() {
               value={habitName}
               onChange={(event) => {
                 setHabitName(event.target.value)
-                setPreviewName('')
+                setError('')
               }}
               placeholder="e.g. Read for 15 minutes"
               maxLength={60}
@@ -112,27 +133,22 @@ function AddHabit() {
 
           </div>
 
-          <button type="submit" className="form-submit">
-            Preview my habit →
+          {/* Error message */}
+          {error && (
+            <p className="error-message">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            className="form-submit"
+            disabled={isSaving}
+          >
+            {isSaving ? 'Saving...' : 'Save my habit →'}
           </button>
 
         </form>
-
-        {/* Temporary habit preview */}
-        {previewName && (
-          <div className="preview-message" aria-live="polite">
-            <span>✦</span>
-
-            <div>
-              <strong>{previewName}</strong>
-
-              <p>
-                Your new habit is ready for the next step!
-                Database saving will be connected later.
-              </p>
-            </div>
-          </div>
-        )}
 
       </section>
 

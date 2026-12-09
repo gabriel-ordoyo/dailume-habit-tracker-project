@@ -87,3 +87,21 @@ export async function toggleHabit(id, date) {
 
   return result.data
 }
+
+
+// GET - Retrieve weekly habit analytics
+export async function getWeeklyAnalytics(date) {
+  const response = await fetch(
+    `${API_URL}/analytics/weekly?date=${date}`
+  )
+
+  const result = await response.json()
+
+  if (!response.ok) {
+    throw new Error(
+      result.message || 'Failed to retrieve weekly analytics'
+    )
+  }
+
+  return result.data
+}
